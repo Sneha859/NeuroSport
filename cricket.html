@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Products - NeuroSports</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('images/bg.jpg') no-repeat center center/cover;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            background: rgba(7, 8, 8, 0.596);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-size: 24px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        nav ul li {
+            display: inline;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #005f73;
+            border-radius: 5px;
+            transform: scale(1.1);
+        }
+
+        section {
+            padding: 40px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #008cba;
+        }
+
+        section p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .product-item {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+
+        .product-item:hover {
+            transform: scale(1.05);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-item .details {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .product-item .details h3 {
+            font-size: 20px;
+            color: #008cba;
+            margin-bottom: 10px;
+        }
+
+        .product-item .details p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .product-item .details button {
+            background-color: #008cba;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .product-item .details button:hover {
+            background-color: #005f73;
+        }
+
+        footer {
+            background: rgba(51, 51, 51, 0.8);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            font-size: 16px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .product-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .product-item {
+                height: 100%;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            footer {
+                font-size: 14px;
+            }
+        }
+
+        /* Toast Message Style */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 2px;
+            padding: 10px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            font-size: 17px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>NeuroSport</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Cricket Equipments</h2>
+        <p>Browse our collection of top-quality cricket gears to elevate your game.
+             From premium cricketballs to shoes, we've got everything you need for field domination!</p>
+
+        <div class="product-list">
+            <!-- Product 1 -->
+            <div class="product-item">
+                <img src="images/cball.jpg" alt="Cricket Ball">
+                <div class="details">
+                    <h3>Cricket Ball</h3>
+                    <p>Premium leather ball with a hand-stitched seam for better grip, swing, and durability. 
+                        Ideal for all pitch conditions and suitable for both fast and spin bowlers.</p>
+                        <button>Rs. 1200</button>
+                        <br> </br>
+                        <button onclick="addToCart('Cricket Ball', 1200, 'images/cball.jpg')">Add To Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-item">
+                <img src="images/keeper.jpg" alt="Keeper Pads">
+                <div class="details">
+                    <h3>Keeper Pads</h3>
+                    <p>Lightweight, shock-absorbing pads with reinforced knee rolls for comfort and protection.
+                         Secure fit with strong straps for unrestricted movement.</p>
+                         <button>Rs. 2000</button>
+                         <br> </br>
+                    <button onclick="addToCart('Keeper Pads', 2000, 'images/keeper.jpg')">Add To Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-item">
+                <img src="images/stump.jpg" alt="Stumps">
+                <div class="details">
+                    <h3>Cricket Stumps</h3>
+                    <p>High-density wooden stumps with a smooth finish and impact-resistant design. 
+                        Includes three stumps and two bails for a complete wicket setup.</p>
+                        <button>Rs. 800</button>
+                         <br> </br>
+                    <button onclick="addToCart('Cricket Stumps', 800, 'images/stump.jpg')">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 AI-Powered Sports Goods. All Rights Reserved.</p>
+    </footer>
+
+    <div id="toast" class="toast">Item Added to Cart!</div>
+
+    <script>
+        // Function to add products to cart in localStorage
+        function addToCart(productName, price, imageUrl) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || []; // Fetch existing cart or create a new one
+            const product = {
+                name: productName,
+                price: price,
+                image: imageUrl,
+                quantity: 1
+            };
+            cart.push(product); // Add the product to the cart array
+            localStorage.setItem('cart', JSON.stringify(cart)); // Save the updated cart to localStorage
+
+            // Show Toast Message
+            showToast();
+        }
+
+        // Function to show a toast message
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "toast show"; // Show the toast
+            setTimeout(function () {
+                toast.className = toast.className.replace("show", ""); // Hide the toast after 3 seconds
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hockey Products - NeuroSports</title>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('images/bg.jpg') no-repeat center center/cover;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            background: rgba(7, 8, 8, 0.596);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-size: 24px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #005f73;
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 40px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            margin: 20px;
+            border-radius: 10px;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .product-item {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-item:hover {
+            transform: scale(1.05);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .details {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .details h3 {
+            color: #008cba;
+        }
+
+        .details button {
+            background: #008cba;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .details button:hover {
+            background: #005f73;
+        }
+
+        footer {
+            background: rgba(51,51,51,0.8);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>NeuroSport</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section>
+    <h2>Hockey Equipments</h2>
+
+    <div class="product-list">
+
+        <!-- PRODUCT 1 -->
+        <div class="product-item">
+            <img src="images/hball.jpg" alt="Hockey Ball">
+            <div class="details">
+                <h3>Hockey Ball</h3>
+                <p>Professional dimpled hockey ball for stable flight.</p>
+                <p><strong>Rs. 399</strong></p>
+                <button onclick="addToCart('Hockey Ball', 399, 'images/hball.jpg')">
+                    Add To Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-item">
+            <img src="images/hstick.jpg" alt="Hockey Stick">
+            <div class="details">
+                <h3>Hockey Stick</h3>
+                <p>Durable wooden hockey stick for training & matches.</p>
+                <p><strong>Rs. 500</strong></p>
+                <button onclick="addToCart('Hockey Stick', 500, 'images/hstick.jpg')">
+                    Add To Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-item">
+            <img src="images/helmet.jpg" alt="Hockey Helmet">
+            <div class="details">
+                <h3>Hockey Helmet</h3>
+                <p>Lightweight helmet with superior protection.</p>
+                <p><strong>Rs. 999</strong></p>
+                <button onclick="addToCart('Hockey Helmet', 999, 'images/helmet.jpg')">
+                    Add To Cart
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 AI-Powered Sports Goods. All Rights Reserved.</p>
+</footer>
+
+<script>
+function addToCart(name, price, image) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    alert(name + " added to cart!");
+}
+</script>
+
+</body>
+</html>
